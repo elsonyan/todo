@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local TaskFlow 测试</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      background-color: #f5f5f5;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 2rem;
+    }
+    h2 {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+    .test-result {
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+    .info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+    }
+    button {
+      background-color: #3b82f6;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    button:hover {
+      background-color: #2563eb;
+    }
+    .feature-list {
+      list-style: none;
+      padding: 0;
+    }
+    .feature-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+    .checkmark {
+      color: #28a745;
+      margin-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Local TaskFlow 测试页面</h1>
+  
+  <div class="card">
+    <h2>安装说明</h2>
+    <ol>
+      <li>打开 Chrome 浏览器</li>
+      <li>访问 <code>chrome://extensions/</code></li>
+      <li>开启"开发者模式"</li>
+      <li>点击"加载已解压的扩展程序"</li>
+      <li>选择 <code>local-taskflow/extension</code> 目录</li>
+    </ol>
+  </div>
+  
+  <div class="card">
+    <h2>功能测试</h2>
+    <button onclick="testExtension()">测试插件加载</button>
+    <button onclick="testStorage()">测试存储功能</button>
+    <button onclick="testTaskCreation()">测试任务创建</button>
+    <div id="test-results"></div>
+  </div>
+  
+  <div class="card">
+    <h2>功能清单</h2>
+    <ul class="feature-list">
+      <li><span class="checkmark">✓</span> 任务增删改查</li>
+      <li><span class="checkmark">✓</span> 任务进度管理</li>
+      <li><span class="checkmark">✓</span> 任务描述</li>
+      <li><span class="checkmark">✓</span> 任务评论</li>
+      <li><span class="checkmark">✓</span> 搜索与筛选</li>
+      <li><span class="checkmark">✓</span> 数据导出与导入</li>
+      <li><span class="checkmark">✓</span> 设置与备份</li>
+      <li><span class="checkmark">✓</span> 完全本地存储</li>
+    </ul>
+  </div>
+  
+  <div class="card">
+    <h2>使用说明</h2>
+    <p>1. 点击 Chrome 工具栏中的 Local TaskFlow 图标</p>
+    <p>2. 在弹出的 Popup 中管理任务</p>
+    <p>3. 点击"设置"进入设置页面</p>
+    <p>4. 在设置页面中进行数据备份和恢复</p>
+  </div>
+
+  <script>
+    function addTestResult(message, type = 'info') {
+      const results = document.getElementById('test-results');
+      const div = document.createElement('div');
+      div.className = `test-result ${type}`;
+      div.textContent = message;
+      results.appendChild(div);
+    }
+    
+    function testExtension() {
+      if (typeof chrome !== 'undefined' && chrome.runtime) {
+        addTestResult('✅ Chrome 扩展 API 可用', 'success');
+      } else {
+        addTestResult('❌ Chrome 扩展 API 不可用，请在扩展环境中测试', 'error');
+      }
+    }
+    
+    function testStorage() {
+      if (typeof chrome !== 'undefined' && chrome.storage) {
+        addTestResult('✅ Chrome 存储 API 可用', 'success');
+        
+        chrome.storage.local.set({ test: 'value' }, () => {
+          chrome.storage.local.get('test', (result) => {
+            if (result.test === 'value') {
+              addTestResult('✅ 存储读写测试通过', 'success');
+              chrome.storage.local.remove('test');
+            } else {
+              addTestResult('❌ 存储读写测试失败', 'error');
+            }
+          });
+        });
+      } else {
+        addTestResult('❌ Chrome 存储 API 不可用', 'error');
+      }
+    }
+    
+    function testTaskCreation() {
+      addTestResult('请在插件 Popup 中测试任务创建功能', 'info');
+    }
+  </script>
+</body>
+</html>

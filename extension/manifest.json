@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "114",
+  "name": "Local TaskFlow",
+  "version": "1.2.0",
+  "description": "完全本地运行的任务管理插件，支持任务进度、描述和评论。",
+  "permissions": [
+    "storage",
+    "sidePanel"
+  ],
+  "side_panel": {
+    "default_path": "side_panel.html"
+  },
+  "action": {
+    "default_title": "Local TaskFlow"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

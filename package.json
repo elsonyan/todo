@@ -1,0 +1,20 @@
+{
+  "name": "local-taskflow",
+  "version": "1.0.0",
+  "description": "完全本地运行的任务管理 Chrome 插件",
+  "main": "extension/js/popup.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "chrome-extension",
+    "task-management",
+    "todo",
+    "local",
+    "offline"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
