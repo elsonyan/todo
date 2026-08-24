@@ -171,17 +171,19 @@ function renderDatesSection() {
 
 function renderCommentsSection() {
   const section = createElement('div', { className: 'detail-comments' });
-  
+
+  // 只计算未删除的评论数量
+  const activeComments = (currentTask.comments || []).filter(c => !c.deletedAt);
   const header = createElement('div', { className: 'detail-comments-header' }, [
-    createElement('span', { className: 'detail-comments-title' }, `评论 (${currentTask.comments.length})`)
+    createElement('span', { className: 'detail-comments-title' }, `评论 (${activeComments.length})`)
   ]);
   section.appendChild(header);
-  
+
   const commentsContainer = createElement('div', { id: 'comments-container' });
   section.appendChild(commentsContainer);
-  
+
   renderComments(commentsContainer, currentTask);
-  
+
   return section;
 }
 

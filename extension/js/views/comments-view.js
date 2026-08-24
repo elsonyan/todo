@@ -2,12 +2,14 @@ import { commentService } from '../services/comment-service.js';
 import { createElement, clearElement, showToast, confirm } from '../utils/dom-utils.js';
 import { formatDateTime } from '../utils/date-utils.js';
 import { validateComment } from '../services/validation-service.js';
+import { getActiveComments } from '../models/comment.js';
 
 export function renderComments(container, task) {
   clearElement(container);
-  
-  const comments = task.comments || [];
-  
+
+  // 过滤已删除的评论
+  const comments = getActiveComments(task.comments || []);
+
   if (comments.length === 0) {
     const emptyState = createElement('div', { 
       className: 'empty-state',
@@ -159,15 +161,16 @@ async function deleteComment(comment, taskId) {
 async function refreshComments(taskId) {
   const commentsContainer = document.getElementById('comments-container');
   if (!commentsContainer) return;
-  
+
   try {
     const task = await (await import('../services/task-service.js')).taskService.getTask(taskId);
     renderComments(commentsContainer, task);
-    
-    // 更新评论数量标题
+
+    // 更新评论数量标题（只计算未删除的评论）
+    const activeComments = getActiveComments(task.comments || []);
     const commentsTitle = document.querySelector('.detail-comments-title');
     if (commentsTitle) {
-      commentsTitle.textContent = `评论 (${task.comments.length})`;
+      commentsTitle.textContent = `评论 (${activeComments.length})`;
     }
   } catch (error) {
     console.error('刷新评论失败:', error);
