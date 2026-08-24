@@ -36,7 +36,7 @@ function renderHeader() {
   const isZh = getLanguage() === 'zh';
 
   return createElement('div', { className: 'header' }, [
-    createElement('h1', { className: 'header-title' }, 'TaskFlow'),
+    createElement('h1', { className: 'header-title' }, 'todos'),
     createElement('button', {
       className: 'btn btn-primary btn-sm',
       onClick: () => router.navigateTo(VIEW_TYPES.TASK_CREATE)
